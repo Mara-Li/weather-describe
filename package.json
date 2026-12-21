@@ -39,14 +39,14 @@
 	"devDependencies": {
 		"@biomejs/biome": "^2.2.7",
 		"@types/bun": "latest",
-		"@types/node": "^24.9.1",
-		"commit-and-tag-version": "^12.6.0",
-		"tsup": "^8.5.0",
-		"typescript": "^5.6.3",
+		"@types/node": "^26.6.12",
+		"commit-and-tag-version": "^13.6.1",
+		"tsup": "^9.0.0",
+		"typescript": "^7.1.2",
 		"uniformize": "^2.5.0"
 	},
 	"dependencies": {
-		"i18next": "^25.6.0",
+		"i18next": "^27.2.15",
 		"openmeteo": "^1.2.1"
 	},
 	"peerDependencies": {

@@ -77,8 +77,8 @@
 		"wind": "Le vent souffle depuis {{dir}} à {{speed}} km/h{{gust}}.",
 		"wind.dir": "{{dir}}",
 		"wind.gust": ", avec des rafales pouvant atteindre {{gust}} km/h",
-		"precip.none": "Aucune précipitation n'est attendue,",
-		"precip.rain": "On attend environ {{mm}}mm de précipitions.",
+		"precip.none": "Aucune précipitation n'est attendue.",
+		"precip.rain": "On attend environ {{mm}}mm de précipitations.",
 		"precip.snow": "On attend {{cm}} cm de chutes de neige.",
 		"humidity": {
 			"very_high": "L’air est très humide, avec un taux d’environ {{pct}}%.",
