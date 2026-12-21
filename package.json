@@ -27,8 +27,7 @@
 		"t": ""
 	},
 	"scripts": {
-		"prebuild": "tsc --noEmit",
-		"build": "tsup",
+		"build": "tsc",
 		"lint": "biome format --write src/",
 		"check": "tsc --noEmit",
 		"test": "bun test",
@@ -40,9 +39,7 @@
 		"@biomejs/biome": "^2.2.7",
 		"@types/bun": "latest",
 		"@types/node": "^26.6.12",
-		"@typescript/typescript6": "^6.0.2",
 		"commit-and-tag-version": "^13.6.1",
-		"tsup": "^9.0.0",
 		"typescript": "^7.1.2",
 		"uniformize": "^2.5.0",
 		"vitest": "^5.1.2"
