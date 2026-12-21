@@ -32,9 +32,9 @@
 		"lint": "biome format --write src/",
 		"check": "tsc --noEmit",
 		"test": "bun test",
-		"prerelease": "bun run build",
+		"prerelease": "pnpm run build",
 		"release": "commit-and-tag-version",
-		"postrelease": "bun publish"
+		"postrelease": "pnpm publish"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.2.7",
