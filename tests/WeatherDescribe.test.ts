@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, mock } from "bun:test";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fetchWeatherApi } from "openmeteo";
 import { WeatherDescribe } from "../src";
 import {
@@ -20,8 +20,8 @@ interface OpenMeteoParams {
 }
 
 // mock du SDK openmeteo
-mock.module("openmeteo", () => ({
-	fetchWeatherApi: mock(
+vi.mock("openmeteo", () => ({
+	fetchWeatherApi: vi.fn(
 		async (
 			_url: string,
 			_params: OpenMeteoParams,
@@ -35,7 +35,7 @@ mock.module("openmeteo", () => ({
 // mock du fetch global (géocodage)
 const realFetch = globalThis.fetch;
 beforeEach(() => {
-	globalThis.fetch = mock(async (input: RequestInfo): Promise<Response> => {
+	globalThis.fetch = vi.fn(async (input: RequestInfo): Promise<Response> => {
 		const url = String(input);
 		if (url.includes("geocoding-api.open-meteo.com")) {
 			return new Response(JSON.stringify(makeGeoJson(45.76, 4.83)), {
@@ -49,11 +49,9 @@ afterEach(() => {
 	globalThis.fetch = realFetch;
 });
 
-describe("WeatherNow façade (bun:test)", () => {
+describe("WeatherNow façade (vitest)", () => {
 	it("byCoords → emoji + texte (FR)", async () => {
-		const mockFetch = fetchWeatherApi as unknown as ReturnType<
-			typeof mock<typeof fetchWeatherApi>
-		>;
+		const mockFetch = vi.mocked(fetchWeatherApi);
 		mockFetch.mockResolvedValueOnce(
 			makeOpenMeteoResponse(
 				toCurrentArray(baseLyon({ weathercode: 63 })),
@@ -72,9 +70,7 @@ describe("WeatherNow façade (bun:test)", () => {
 	});
 
 	it("byCity → géocode puis appelle byCoords (EN)", async () => {
-		const mockFetch = fetchWeatherApi as unknown as ReturnType<
-			typeof mock<typeof fetchWeatherApi>
-		>;
+		const mockFetch = vi.mocked(fetchWeatherApi);
 		mockFetch.mockResolvedValueOnce(
 			makeOpenMeteoResponse(
 				toCurrentArray(baseLyon({ weathercode: 0 })),
