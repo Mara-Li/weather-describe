@@ -101,6 +101,7 @@ export class WeatherDescribe {
 				lng: lang,
 				fallbackLng: "en",
 				resources,
+				returnEmptyString: true,
 				interpolation: {
 					escapeValue: false,
 				},
@@ -361,9 +362,10 @@ export class WeatherDescribe {
 		const lang = opts?.lang ?? this.lang;
 		await this.ensureI18n(lang);
 		const cur = await this.fetchCurrent(lat, lon, lang);
-		const text = !opts?.short
-			? this.describe(cur, opts?.cityName)
-			: this.shortDescribe(cur, opts?.cityName);
+		const text = {
+			long: this.describe(cur, opts?.cityName),
+			short: this.shortDescribe(cur, opts?.cityName),
+		};
 		const emoji = this.emojiFromCode(Math.round(cur.weathercode ?? -1));
 		return { emoji, text, current: cur };
 	}
@@ -401,7 +403,6 @@ export class WeatherDescribe {
 		return this.byCoords(best.latitude, best.longitude, {
 			lang,
 			cityName: target,
-			short: opts?.short,
 		});
 	}
 }

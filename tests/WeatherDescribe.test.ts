@@ -64,8 +64,8 @@ describe("WeatherNow façade (vitest)", () => {
 		});
 
 		expect(emoji).toBe("🌧️");
-		expect(text).toContain("À Lyon");
-		expect(text).toMatch(/il fait (actuellement\s+)?12\s*°C/i);
+		expect(text.long).toContain("À Lyon");
+		expect(text.long).toMatch(/il fait (actuellement\s+)?12\s*°C/i);
 		expect(current.weathercode).toBe(63);
 	});
 
@@ -81,8 +81,8 @@ describe("WeatherNow façade (vitest)", () => {
 		const { emoji, text } = await wx.byCity("Lyon", { lang: "en" });
 
 		expect(emoji).toBe("☀️");
-		expect(text).toContain("In Lyon");
-		expect(text).toMatch(/it's currently\s+12\s*°C/i);
+		expect(text.long).toContain("In Lyon");
+		expect(text.long).toMatch(/it's currently\s+12\s*°C/i);
 	});
 
 	it("setLanguage / setTimezone → changent les valeurs par défaut", async () => {
@@ -90,10 +90,10 @@ describe("WeatherNow façade (vitest)", () => {
 		wx.setLanguage("en");
 
 		const r1 = await wx.byCoords(45.76, 4.83);
-		expect(r1.text).toMatch(/^The forecast/);
+		expect(r1.text.long).toMatch(/^The forecast/);
 
 		wx.setTimezone("Europe/Paris");
 		const r2 = await wx.byCoords(45.76, 4.83);
-		expect(r2.text.length).toBeGreaterThan(10);
+		expect(r2.text.long.length).toBeGreaterThan(10);
 	});
 });

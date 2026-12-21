@@ -40,7 +40,7 @@ const result = await weather.byCoords(48.8566, 2.3522, {
 });
 
 console.log(result.emoji); // e.g., "☀️"
-console.log(result.text);  // "In Paris, it's 18°C with clear sky. Feels like 17°C..."
+console.log(result.text.long);  // "In Paris, it's 18°C with clear sky. Feels like 17°C..."
 console.log(result.current); // Raw weather data object
 ```
 
@@ -58,7 +58,7 @@ const london = await weather.byCity('London', {
   lang: 'en'
 });
 
-console.log(london.text);
+console.log(london.text.long);
 ```
 
 ### Change Language Dynamically
@@ -112,7 +112,7 @@ Get weather description by geographic coordinates.
 - `opts.lang`: Override language for this query
 - `opts.cityName`: Optional city name to include in description
 
-**Returns:** `Promise<{ emoji: string, text: string, current: Weather }>`
+**Returns:** `Promise<{ emoji: string, text: { long: string, short: string }, current: Weather }>`
 
 #### `byCity(city?: string, opts?)`
 
@@ -123,7 +123,7 @@ Get weather description by city name (uses geocoding).
 - `opts.countryCode`: ISO country code for more precise results (e.g., 'US', 'FR')
 - `opts.lang`: Override language for this query
 
-**Returns:** `Promise<{ emoji: string, text: string, current: Weather }>`
+**Returns:** `Promise<{ emoji: string, text: { long: string, short: string }, current: Weather }>`
 
 #### `setLanguage(lang: 'en' | 'fr')`
 
