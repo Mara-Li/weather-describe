@@ -20,7 +20,122 @@ export type Weather = {
 	visibility?: number;
 };
 
-export const WEATHER_CODE_EMOJI: Record<number, string> = {
+export interface WeatherCodeEmoji {
+	/**
+	 * Clear sky
+	 */
+	0: string;
+	/**
+	 * Mainly clear
+	 */
+	1: string;
+	/**
+	 * Partly cloudy
+	 */
+	2: string;
+	/**
+	 * Overcast
+	 */
+	3: string;
+	/**
+	 * Fog
+	 */
+	45: string;
+	/**
+	 * Depositing rime fog
+	 */
+	48: string;
+	/**
+	 * Drizzle: Light
+	 */
+	51: string;
+	/**
+	 * Drizzle: Moderate
+	 */
+	53: string;
+	/**
+	 * Drizzle: Dense intensity
+	 */
+	55: string;
+	/**
+	 * Freezing Drizzle: Light
+	 */
+	56: string;
+	/**
+	 * Freezing Drizzle: Dense intensity
+	 */
+	57: string;
+	/**
+	 * Rain: Slight
+	 */
+	61: string;
+	/**
+	 * Rain: Moderate
+	 */
+	63: string;
+	/**
+	 * Rain: Heavy intensity
+	 */
+	65: string;
+	/**
+	 * Freezing Rain: Light
+	 */
+	66: string;
+	/**
+	 * Freezing Rain: Heavy intensity
+	 */
+	67: string;
+	/**
+	 * Snow fall: Slight
+	 */
+	71: string;
+	/**
+	 * Snow fall: Moderate
+	 */
+	73: string;
+	/**
+	 * Snow fall: Heavy intensity
+	 */
+	75: string;
+	/**
+	 * Snow grains
+	 */
+	77: string;
+	/**
+	 * Rain showers: Slight
+	 */
+	80: string;
+	/**
+	 * Rain showers
+	 */
+	81: string;
+	/**
+	 * Rain showers: Violent
+	 */
+	82: string;
+	/**
+	 * Snow showers slight
+	 */
+	85: string;
+	/**
+	 * Snow showers heavy
+	 */
+	86: string;
+	/**
+	 * Thunderstorm: Slight or moderate
+	 */
+	95: string;
+	/**
+	 * Thunderstorm with slight hail
+	 */
+	96: string;
+	/**
+	 * Thunderstorm with heavy hail
+	 */
+	99: string;
+}
+
+export const WEATHER_CODE_EMOJI: WeatherCodeEmoji = {
 	0: "☀️", // Clear sky
 	1: "🌤️", // Mainly clear
 	2: "⛅", // Partly cloudy
@@ -70,6 +185,10 @@ export interface WeatherDescribeOptions {
 	 * @default 0 (no caching)
 	 */
 	cacheTtlMs?: number;
+	/**
+	 * Replace defaut emoji by yours
+	*/
+	emoji?: Partial<WeatherCodeEmoji>;
 }
 
 export interface WeatherDescribeResult {

@@ -92,10 +92,11 @@ weather.setTimezone('Europe/Paris');
 
 ```typescript
 interface WeatherDescribeOptions {
-  lang?: 'en' | 'fr';        // Default: 'fr'
-  timezone?: string;         // Default: 'auto'
-  defaultCity?: string;      // Default city for byCity() without params
-  cacheTtlMs?: number;       // Cache TTL in milliseconds (0 = no cache)
+  lang?: 'en' | 'fr';                 // Default: 'fr'
+  timezone?: string;                  // Default: 'auto'
+  defaultCity?: string;               // Default city for byCity() without params
+  cacheTtlMs?: number;                // Cache TTL in milliseconds (0 = no cache)
+  emoji?: Partial<WeatherCodeEmoji>   // Customize emoji, should follow the number code
 }
 ```
 
@@ -152,7 +153,7 @@ interface Weather {
 }
 ```
 
-## Weather Codes & Emojis
+## Weather Codes & Emojis (`WeatherCodeEmoji`)
 
 | Code   | Description                      | Emoji |
 |--------|----------------------------------|-------|
@@ -169,6 +170,8 @@ interface Weather {
 | 80-82  | Rain showers                     | 🌧️   |
 | 85-86  | Snow showers                     | 🌨️   |
 | 95-99  | Thunderstorm                     | ⛈️    |
+
+You can also customize them.
 
 ## Example Output
 

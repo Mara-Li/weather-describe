@@ -1,5 +1,3 @@
-// WeatherNow.ts
-
 import i18next from "i18next";
 import { fetchWeatherApi } from "openmeteo";
 import { type Language, resources } from "./i18next.ts";
@@ -8,6 +6,7 @@ import {
 	type ByCoordsOptions,
 	WEATHER_CODE_EMOJI,
 	type Weather,
+	type WeatherCodeEmoji,
 	type WeatherDescribeOptions,
 	type WeatherDescribeResult,
 } from "./type.ts";
@@ -60,6 +59,8 @@ export class WeatherDescribe {
 		}
 	>();
 
+	private emoji: WeatherCodeEmoji = WEATHER_CODE_EMOJI;
+
 	/**
 	 * Create a WeatherDescribe instance
 	 * Gets current weather and describes it in text and emoji.
@@ -70,6 +71,8 @@ export class WeatherDescribe {
 		this.timezone = opts.timezone ?? "auto";
 		this.defaultCity = opts.defaultCity;
 		this.cacheTtl = opts.cacheTtlMs ?? 0;
+		this.emoji = Object.assign({}, WEATHER_CODE_EMOJI, opts.emoji ?? {});
+		
 	}
 
 	/**
@@ -340,7 +343,8 @@ export class WeatherDescribe {
 	 * @returns {string} Emoji character
 	 */
 	private emojiFromCode(code: number): string {
-		return WEATHER_CODE_EMOJI[code] ?? "❔";
+		if (code in this.emoji) return this.emoji[code as keyof WeatherCodeEmoji];
+		return "❓";
 	}
 
 	/**
@@ -378,8 +382,6 @@ export class WeatherDescribe {
 		const target = city ?? this.defaultCity;
 		if (!target) throw new Error("Aucune ville fournie.");
 		const lang = opts?.lang ?? this.lang;
-
-		// géocodage public Open-Meteo
 		const geoUrl = new URL("https://geocoding-api.open-meteo.com/v1/search");
 		geoUrl.searchParams.set(
 			"name",
