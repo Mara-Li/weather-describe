@@ -187,7 +187,7 @@ export interface WeatherDescribeOptions {
 	cacheTtlMs?: number;
 	/**
 	 * Replace defaut emoji by yours
-	*/
+	 */
 	emoji?: Partial<WeatherCodeEmoji>;
 }
 

@@ -72,7 +72,6 @@ export class WeatherDescribe {
 		this.defaultCity = opts.defaultCity;
 		this.cacheTtl = opts.cacheTtlMs ?? 0;
 		this.emoji = Object.assign({}, WEATHER_CODE_EMOJI, opts.emoji ?? {});
-		
 	}
 
 	/**
